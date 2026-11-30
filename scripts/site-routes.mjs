@@ -56,6 +56,16 @@ export const coreRoutes = [
   title: "Chemical Sourcing Agent and Supplier Review in China",
   description: "Find and compare chemical suppliers in China with independent review of supplier identity, specifications, SDS, COA, packing, prices and export feasibility.",
   heading: "Chemical Sourcing Agent and Supplier Review in China",
+  prerenderSections: [...route.prerenderSections, {
+    heading: "Example: when two supplier quotes are not comparable",
+    paragraphs: ["If two quotes use the same product name but only one identifies the requested grade and named delivery point, ask for both details in writing before comparing price. The review separates confirmed terms from open questions."],
+  }],
+} : route.path === "/ru/chemical-sourcing" ? {
+  ...route,
+  prerenderSections: [{
+    heading: "Пример: когда два предложения нельзя сравнивать по цене",
+    paragraphs: ["Если только в одном предложении указаны требуемая марка и точное место поставки, запросите эти данные письменно до сравнения цены. По итогам проверки вы получите список подтверждённых условий и открытых вопросов."],
+  }],
 } : route);
 
 export const insightRouteDetails = [
