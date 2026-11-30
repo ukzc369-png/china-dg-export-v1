@@ -3,6 +3,7 @@ import type { FocusEvent, FormEvent, ReactNode } from "react";
 import "./new-site.css";
 import { supabase } from "./lib/supabase";
 import BrandLogo from "./components/BrandLogo";
+import dmcQuoteGuide from "./dmc-quote-guide.json";
 import { getRussianAnilineArticle, russianAnilineArticles } from "./russianAnilineCluster";
 import {
   trackInquiryFailure,
@@ -226,6 +227,13 @@ export function InsightArticle({slug,article,lang="en"}:{slug:string;article?:Pa
   const fallback=optimizedFallbackArticles.find(a=>a.slug===slug);
   const current:Article={slug,title:article?.title||fallback?.title||slug.replace(/-/g," "),summary:article?.summary||fallback?.summary||(zh?"面向海外买家的化工品寻源与出口实务指南。":"A practical chemical sourcing and export guide for overseas buyers."),tag:article?.tag||fallback?.tag||(zh?"采购指南":"Buyer Guide"),cover:article?.cover||fallback?.cover||"/page-assets/chemical-export-port-review.png",content:article?.content||fallback?.content,date:article?.date||fallback?.date||"2026"};
   const related=fallbackArticles.filter(a=>a.slug!==slug).slice(0,3);
+  if (slug === "dimethyl-carbonate-supplier-china-export-guide") {
+    const comparison = dmcQuoteGuide[lang].map(([heading, paragraph]) => `## ${heading}\n\n${paragraph}`).join("\n\n");
+    const links = zh
+      ? "[查看 DMC 产品规格](/products/dimethyl-carbonate-dmc) · [查看越南采购指南](/insights/dimethyl-carbonate-vietnam-china-supplier-guide)"
+      : "[Review DMC product specifications](/products/dimethyl-carbonate-dmc) · [Read the Vietnam sourcing guide](/insights/dimethyl-carbonate-vietnam-china-supplier-guide)";
+    current.content = [comparison, links, current.content].filter(Boolean).join("\n\n");
+  }
   return <Layout><main className="ia-page">
     <section className="ia-heading"><div className="ns-shell"><div className="ia-breadcrumb"><Link to="/insights">{zh?"行业洞察":"Insights"}</Link><span>›</span><span>{current.tag}</span></div><small>{current.tag}</small><h1>{current.title}</h1><p>{current.summary}</p><div className="ia-meta"><span>{zh?"作者 Evan Cole":"By Evan Cole"}</span><span>{current.date}</span><span>{zh?"已按采购与出口相关性复核":"Reviewed for sourcing and export relevance"}</span></div></div></section>
     <section className="ia-main"><div className="ns-shell ia-layout"><article><img className="ia-cover" src={current.cover} alt={`${current.title} chemical sourcing guide`}/><div className="ia-content">{current.content?<SimpleMarkdown text={current.content}/>:<><p className="ia-lead">{zh?"本文从海外工业买家的角度，梳理询盘、供应核验、资料检查、包装及出运准备中需要确认的关键信息。":"This guide reviews what an overseas industrial buyer should confirm across inquiry definition, supply review, documents, packing and shipment preparation."}</p><h2>{zh?"采购前需要明确的信息":"Information to define before sourcing"}</h2><p>{zh?"请明确产品名称、CAS、用途、目标规格、预计数量、包装、目的港和期望交期。":"Define the product name, CAS number, intended use, required specification, estimated quantity, packing, destination port and requested schedule."}</p><h2>{zh?"供应与资料核验":"Supply and document review"}</h2><p>{zh?"生产商、当前供应、批次 COA、MSDS/SDS、包装兼容性和标签要求需要针对具体询盘核对。":"Producer, current availability, batch COA, MSDS/SDS, packing compatibility and labels should be checked for the actual inquiry."}</p><h2>{zh?"出口方案与责任主体":"Export route and responsible parties"}</h2><p>{zh?"货物分类、目的地要求、承运条件、报关资料和船期需要一起审查。生产商、出口签约主体和持证操作服务方按每笔交易确认。":"Cargo classification, destination requirements, carrier conditions, declaration information and schedules are reviewed together. Responsible parties are confirmed per transaction."}</p></>}</div></article><aside><div className="ia-side-card"><h2>{zh?"发送询盘时请提供":"Information for a useful review"}</h2><ul><li>{zh?"产品名称与 CAS":"Product name and CAS"}</li><li>{zh?"规格、等级或用途":"Specification, grade or application"}</li><li>{zh?"数量与包装":"Quantity and packing"}</li><li>{zh?"目的港与国家":"Destination port and country"}</li><li>{zh?"交期与所需单证":"Schedule and required documents"}</li></ul><Button to="/contact">{zh?"提交采购需求":"Send Your Requirement"}</Button></div><div className="ia-side-card"><h2>{zh?"服务边界":"Service scope"}</h2><p>{zh?"本站是独立寻源与协调网站，不是生产商、库存平台或每家供应商的官方代表。":"This is an independent sourcing and coordination website, not a manufacturer, inventory marketplace or official representative of every supplier."}</p></div></aside></div></section>

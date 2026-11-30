@@ -1,0 +1,30 @@
+{
+  "en": [
+    [
+      "Compare DMC quotes on the same basis",
+      "Suppose Quote A is for drums at the seller’s warehouse and Quote B includes delivery to a named port. Ask both suppliers to quote the same DMC grade, net quantity, packing and named delivery point. Record any separately charged items before comparing the total for the same scope."
+    ],
+    [
+      "Keep a short comparison sheet",
+      "Use one row per offer: grade and specification | net quantity | packing | currency and price unit | trade term and named place | included charges | quote validity | batch evidence. Mark any blank field as unconfirmed."
+    ],
+    [
+      "Separate sample documents from batch evidence",
+      "Record whether the COA is a sample or belongs to the proposed lot. Ask the supplier which items can be confirmed now and which require a batch assignment before you make a decision."
+    ]
+  ],
+  "zh": [
+    [
+      "按同一口径比较 DMC 报价",
+      "假设 A 报的是卖方仓库交货的桶装价格，B 包含送到指定港口。先请两家按照相同牌号、净数量、包装和指定交货地点重新确认报价。把另计费用单列，再比较同一范围的总价。"
+    ],
+    [
+      "用一张表记下每份报价",
+      "每份报价占一行：牌号和规格｜净数量｜包装｜币种和计价单位｜贸易术语和指定地点｜包含费用｜有效期｜批次资料。留空的项目标为待确认。"
+    ],
+    [
+      "区分样本文件和实际批次资料",
+      "记录 COA 是样本，还是对应拟供应的批次。请供应方说明哪些项目现在可以确认，哪些要等批次确定后才能核实。"
+    ]
+  ]
+}

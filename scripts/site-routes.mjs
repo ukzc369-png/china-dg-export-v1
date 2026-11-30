@@ -1,3 +1,5 @@
+import dmcQuoteGuide from "../src/dmc-quote-guide.json" with { type: "json" };
+
 export const productRoutes = [
   ["aniline", "Aniline", "62-53-3", "Amines"],
   ["cyclohexanone", "Cyclohexanone", "108-94-1", "Ketones"],
@@ -161,6 +163,9 @@ for (const route of insightRouteDetails) {
     "methylene-chloride-india-dcm-msds-china-supply-guide",
     "chloroform-supplier-china-vietnam-import-guide",
   ].includes(route.slug)) route.seoTitle = route.title;
+  if (route.slug === "dimethyl-carbonate-supplier-china-export-guide") {
+    route.prerenderSections = dmcQuoteGuide.en.map(([heading, paragraph]) => ({ heading, paragraphs: [paragraph] }));
+  }
   if (route.slug === "wholesale-chemical-supplier-documents-checklist") {
     route.author = "Evan Cole";
     route.datePublished = "2026-11-06";
