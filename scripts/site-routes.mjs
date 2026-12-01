@@ -132,6 +132,7 @@ const insightLinksBySlug = {
     ["/contact", "Send a chemical sourcing requirement"],
   ],
   "dimethyl-carbonate-supplier-china-export-guide": [
+    ["/chemical-sourcing", "Independent chemical sourcing and supplier review"],
     ["/products/dimethyl-carbonate-dmc", "View Dimethyl Carbonate product details"],
     ["/insights/wholesale-chemical-supplier-documents-checklist", "Review the supplier document checklist"],
     ["/insights/dimethyl-carbonate-vietnam-china-supplier-guide", "Read the DMC Vietnam supply guide"],

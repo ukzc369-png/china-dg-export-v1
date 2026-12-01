@@ -250,7 +250,10 @@ export function InsightArticle({slug,article,lang="en"}:{slug:string;article?:Pa
     const links = zh
       ? "[查看 DMC 产品规格](/products/dimethyl-carbonate-dmc) · [查看越南采购指南](/insights/dimethyl-carbonate-vietnam-china-supplier-guide)"
       : "[Review DMC product specifications](/products/dimethyl-carbonate-dmc) · [Read the Vietnam sourcing guide](/insights/dimethyl-carbonate-vietnam-china-supplier-guide)";
-    current.content = [comparison, links, current.content].filter(Boolean).join("\n\n");
+    const nextStep = zh
+      ? "如果两份报价的规格或交货条件仍对不上，可以了解[独立化工品寻源与供应商审核](/chemical-sourcing)，看看如何把供应商确认的信息和待核实事项整理到同一份对照表里。"
+      : "If the specifications or delivery terms still differ, see how [independent chemical sourcing and supplier review](/chemical-sourcing) can help you separate confirmed terms from questions to put back to each supplier.";
+    current.content = [comparison, nextStep, links, current.content].filter(Boolean).join("\n\n");
   }
   return <Layout><main className="ia-page">
     <section className="ia-heading"><div className="ns-shell"><div className="ia-breadcrumb"><Link to="/insights">{zh?"行业洞察":"Insights"}</Link><span>›</span><span>{current.tag}</span></div><small>{current.tag}</small><h1>{current.title}</h1><p>{current.summary}</p><div className="ia-meta"><span>{zh?"作者 Evan Cole":"By Evan Cole"}</span><span>{current.date}</span><span>{zh?"已按采购与出口相关性复核":"Reviewed for sourcing and export relevance"}</span></div></div></section>
