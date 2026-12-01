@@ -214,7 +214,25 @@ export function Insights({articles=optimizedFallbackArticles,lang="en"}:{article
   const visible=listCatalog.filter(a=>(category==="All"||a.tag===category)&&(a.title+" "+a.summary+" "+a.tag).toLowerCase().includes(query.toLowerCase()));
   return <Layout><main className="insights-hub">
     <section className="ih-hero"><div className="ns-shell ih-hero-grid"><div><small>{zh?"采购与出口知识中心":"CHEMICAL SOURCING GUIDES"}</small><h1>{zh?"面向工业买家的化工品寻源指南":"Chemical Sourcing Guides for Industrial Buyers"}</h1><p>{zh?"从中国采购化工品时，实用审核应覆盖供应商身份、规格、SDS、批次 COA、包装、价格口径、危险品文件和出运准备。":"Practical buyer guides for sourcing chemicals from China, covering supplier checks, specifications, SDS, batch COA, packing, price basis, dangerous-goods documents and shipping preparation."}</p><div className="ih-search"><input value={query} onChange={e=>setQuery(e.target.value)} placeholder={zh?"搜索指南、产品或关键词……":"Search guides, products or keywords…"}/><button type="button">{zh?"搜索":"Search"}</button></div><div className="ih-categories">{categories.map(c=><button type="button" className={category===c?"active":""} key={c} onClick={()=>setCategory(c)}>{c==="All"?(zh?"全部指南":"All Guides"):c}</button>)}</div></div><HeroFlow kind="insights" lang={lang}/></div></section>
-    <section className="ns-guide-strip"><div className="ns-shell"><strong>{zh?"建议先看":"Start here"}</strong><Link to="/insights/wholesale-chemical-supplier-documents-checklist">{zh?"供应商文件清单":"Supplier document checklist"} →</Link><Link to="/insights/dimethyl-carbonate-supplier-china-export-guide">{zh?"DMC 供应商审核":"DMC supplier review"} →</Link><Link to="/ru/chemical-sourcing">{zh?"俄罗斯采购支持":"Russia sourcing support"} →</Link><Link to="/chemical-sourcing">{zh?"寻源服务":"Chemical sourcing service"} →</Link></div></section>
+    <section className="ns-section ns-muted" aria-labelledby="insights-buyer-tasks">
+      <div className="ns-shell">
+        <h2 id="insights-buyer-tasks">{zh ? "按采购任务找指南" : "Find a guide for your buying task"}</h2>
+        <div className="ih-article-grid">
+          {[
+            ["/insights/wholesale-chemical-supplier-documents-checklist", "Check supplier documents", "核对供应商文件", "See what to ask for before approving a supplier, including specifications, SDS and batch COA.", "查看审核供应商前应索取的规格、SDS 和批次 COA。"],
+            ["/insights/dimethyl-carbonate-supplier-china-export-guide", "Compare two DMC quotes", "比较两份 DMC 报价", "Use the worksheet to line up grade, packing, delivery terms and included charges.", "用对照清单统一牌号、包装、交货条件和费用口径。"],
+            ["/ru/chemical-sourcing", "Prepare a sourcing inquiry for Russia", "准备俄罗斯采购询盘", "See what to send and what the sourcing review covers. This page is in Russian.", "查看应提供的资料与采购审核范围。此页面为俄语。"],
+          ].map(([href, enTitle, zhTitle, enText, zhText]) => (
+            <Link className="ns-article-card" key={href} to={href}>
+              <h3>{zh ? zhTitle : enTitle}</h3>
+              <p>{zh ? zhText : enText}</p>
+              <span>{zh ? "查看详情" : "View details"} →</span>
+            </Link>
+          ))}
+        </div>
+        <p><Link to="/chemical-sourcing">{zh ? "了解独立化工品寻源服务" : "Explore independent chemical sourcing support"} →</Link></p>
+      </div>
+    </section>
     {featured&&category==="All"&&!query&&<section className="ih-featured"><div className="ns-shell"><article><div><small>{zh?"重点文章":"FEATURED ARTICLE"}</small><h2>{featured.title}</h2><p>{featured.summary}</p><div className="ih-meta"><span>▣ {featured.date||"Updated 2026"}</span><span>● {zh?"作者 Evan Cole":"By Evan Cole"}</span><span>▤ {zh?"已按采购与出口相关性复核":"Reviewed for sourcing and export relevance"}</span></div><Button to={`/insights/${featured.slug}`}>{zh?"阅读指南":"Read the Guide"}</Button></div><img src={featured.cover||"/home-v4/insights-photo.webp"} alt={`${featured.title} featured guide`}/></article></div></section>}
     <section className="ns-section ih-latest"><div className="ns-shell"><SectionTitle title={zh?"最新采购指南":"Latest Buyer Guides"} text={zh?"围绕实际寻源与出口工作的原创买家指南。":"Original, buyer-focused guidance connected to practical sourcing and export work."}/>{visible.length?<div className="ih-article-grid">{visible.map(a=><Link className="ns-article-card" key={a.slug} to={`/insights/${a.slug}`}><img src={a.cover||"/home-v4/insights-photo.webp"} alt={`${a.title} buyer guide`}/><small>{a.tag|| (zh?"采购指南":"Buyer Guide")}</small><h2>{a.title}</h2><p>{a.summary}</p><div className="ih-card-meta"><time>{a.date||"2026"}</time><span>{zh?"阅读指南":"Read guide"} →</span></div></Link>)}</div>:<div className="ih-empty">{zh?"没有找到匹配的指南，请尝试其他关键词。":"No matching guide found. Try another keyword or category."}</div>}</div></section>
     <section className="ih-authority"><div className="ns-shell"><div><Icon>▤</Icon><div><h2>{zh?"源于实际寻源工作的内容":"Written from Practical Sourcing Work"}</h2><p>{zh?"这些指南结合危险化工品贸易、区域供应协调经验与可靠公开来源，不代表生产商或官方机构。具体交易中的生产商、出口主体及持证操作方会逐笔确认。":"These guides combine dangerous-chemical trade and regional sourcing experience with reliable public sources. They do not represent a manufacturer or official authority. Responsible operating and contracting parties are confirmed for each transaction."}</p></div></div><ul><li>{zh?"实际寻源经验":"Practical sourcing experience"}</li><li>{zh?"公开资料交叉核验":"Public-source cross-checks"}</li><li>{zh?"独立、以买家需求为中心":"Independent and buyer-focused"}</li></ul></div></section>

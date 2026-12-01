@@ -68,6 +68,12 @@ export const coreRoutes = [
     heading: "Пример: когда два предложения нельзя сравнивать по цене",
     paragraphs: ["Если только в одном предложении указаны требуемая марка и точное место поставки, запросите эти данные письменно до сравнения цены. По итогам проверки вы получите список подтверждённых условий и открытых вопросов."],
   }],
+} : route.path === "/insights" ? {
+  ...route,
+  prerenderSections: [{
+    heading: "Find a guide for your buying task",
+    paragraphs: ["Check supplier documents before approval, use the DMC worksheet to compare offers on the same terms, or prepare a sourcing inquiry for Russia with the Russian-language guide."],
+  }],
 } : route);
 
 export const insightRouteDetails = [
