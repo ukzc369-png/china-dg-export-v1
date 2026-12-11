@@ -8,7 +8,7 @@ declare global {
   }
 }
 
-let lastTrackedPath = `${window.location.pathname}${window.location.search}`;
+let lastTrackedPath = typeof window === "undefined" ? "" : `${window.location.pathname}${window.location.search}`;
 
 export function getAnalyticsConsent() {
   return localStorage.getItem(CONSENT_KEY);

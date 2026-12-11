@@ -68,6 +68,9 @@ export const coreRoutes = [
     heading: "Пример: когда два предложения нельзя сравнивать по цене",
     paragraphs: ["Если только в одном предложении указаны требуемая марка и точное место поставки, запросите эти данные письменно до сравнения цены. По итогам проверки вы получите список подтверждённых условий и открытых вопросов."],
   }],
+} : route.path === "/" ? {
+  ...route,
+  links: [...route.links, ["/insights", "Read buyer guides"], ["/export-support", "Explore export support"], ["/ru/chemical-sourcing", "Russian sourcing support"], ...productRoutes.filter(({ slug }) => ["xylene", "methylene-chloride-dcm", "trichloromethane-tcm", "aniline", "dimethyl-carbonate-dmc", "acetone-ac"].includes(slug)).map(({ slug, name }) => [`/products/${slug}`, name])],
 } : route.path === "/insights" ? {
   ...route,
   prerenderSections: [{
@@ -171,6 +174,7 @@ for (const route of insightRouteDetails) {
     "chloroform-supplier-china-vietnam-import-guide",
   ].includes(route.slug)) route.seoTitle = route.title;
   if (route.slug === "dimethyl-carbonate-supplier-china-export-guide") {
+    route.dateModified = "2026-12-01";
     route.prerenderSections = dmcQuoteGuide.en.map(([heading, paragraph]) => ({ heading, paragraphs: [paragraph] }));
   }
   if (route.slug === "wholesale-chemical-supplier-documents-checklist") {

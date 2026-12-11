@@ -147,7 +147,7 @@ function injectFallback(html, markup) {
   return html.replace(/<div\s+id=["']root["']>\s*<\/div>/i, `<div id="root">${markup}</div>`);
 }
 
-export function buildRouteHtml(shell, route) {
+export function buildRouteHtml(shell, route, renderedContent) {
   const kind = route.kind ?? (route.path === "/" ? "home" : "core");
   const title = route.seoTitle ?? `${route.title} | ChinaChemExport`;
   const canonical = canonicalFor(route.path);
@@ -238,6 +238,10 @@ export function buildRouteHtml(shell, route) {
   }
 
   const metadata = applyMetadata(shell, { title, description: route.description, path: route.path, lang: route.lang, alternates: route.alternates });
+  if (renderedContent) {
+    const links = normalizeLinks(route.links).map(({ href, label }) => `<a href="${escapeHtml(href)}">${escapeHtml(label)}</a>`).join(" ");
+    return injectFallback(metadata, `<div data-prerendered="${escapeHtml(kind)}">${renderedContent}<nav aria-label="Related pages">${links}</nav>${schemas.map(schemaScript).join("")}</div>`);
+  }
   return injectFallback(
     metadata,
     fallbackMarkup({ kind, heading: route.heading, description: route.description, links: route.links, schemas, sections: route.prerenderSections }),
@@ -335,9 +339,11 @@ async function writeRoute(distDir, path, html) {
 
 export async function prerenderProducts(distDir = fileURLToPath(new URL("../dist", import.meta.url))) {
   const shell = await readFile(join(distDir, "index.html"), "utf8");
+  const { renderPublicRoutes } = await import("./render-public-routes.mjs");
+  const rendered = await renderPublicRoutes(coreRoutes);
   const tasks = [
-    ...coreRoutes.map((route) => writeRoute(distDir, route.path, buildRouteHtml(shell, route))),
-    ...insightRouteDetails.map((route) => writeRoute(distDir, route.path, buildRouteHtml(shell, route))),
+    ...coreRoutes.map((route) => writeRoute(distDir, route.path, buildRouteHtml(shell, route, rendered.get(route.path)))),
+    ...insightRouteDetails.map((route) => writeRoute(distDir, route.path, buildRouteHtml(shell, route, rendered.get(route.path)))),
     ...russianAnilineClusterRoutes.map((route) => writeRoute(distDir, route.path, buildRouteHtml(shell, route))),
     ...productRoutes.map((product) => writeRoute(distDir, `/products/${product.slug}`, buildProductHtml(shell, product))),
   ];
