@@ -6,6 +6,7 @@ import BrandLogo from "./components/BrandLogo";
 import dmcQuoteGuide from "./dmc-quote-guide.json";
 import { getRussianAnilineArticle, russianAnilineArticles } from "./russianAnilineCluster";
 import { chemicalSampleGuide } from "./chemicalSampleArticle";
+import { batchCoaGuide } from "./batchCoaArticle";
 import {
   trackInquiryFailure,
   trackInquiryStart,
@@ -69,18 +70,18 @@ const products: Product[] = [
   } as Record<string,string>)[slug] || `/product-images/${slug}-${cas}.webp`,
 }));
 
-const sampleGuideCard: Article = {
-  slug: chemicalSampleGuide.slug,
-  title: chemicalSampleGuide.title.en,
-  summary: chemicalSampleGuide.seoDescription.en,
-  tag: chemicalSampleGuide.tag.en,
-  cover: chemicalSampleGuide.coverImage,
-  content: chemicalSampleGuide.content.en,
-  date: chemicalSampleGuide.datePublished,
-};
+const localArticleCards: Article[] = [batchCoaGuide, chemicalSampleGuide].map(guide => ({
+  slug: guide.slug,
+  title: guide.title.en,
+  summary: guide.seoDescription.en,
+  tag: guide.tag.en,
+  cover: guide.coverImage,
+  content: guide.content.en,
+  date: guide.datePublished,
+}));
 
 const fallbackArticles: Article[] = [
-  sampleGuideCard,
+  ...localArticleCards,
   {slug:"wholesale-chemical-supplier-documents-checklist",title:"What Documents Should a Wholesale Chemical Supplier Provide?",summary:"A buyer checklist for supplier identity, TDS, SDS, batch COA, packing, labels and shipment information before purchase.",tag:"Export Documents",cover:"/page-assets/batch-document-review-v1.webp",date:"Nov 06, 2026"},
   {slug:"dimethyl-carbonate-supplier-china-export-guide",title:"Dimethyl Carbonate Supplier China: DMC COA, Packing & Price Basis",summary:"Review China dimethyl carbonate (DMC) suppliers by grade, CAS 616-38-6, current price basis, batch COA, SDS, packing, lead time and export feasibility.",tag:"Product Guides",cover:"/product-images/dimethyl-carbonate-dmc-616-38-6-v2.webp",date:"Updated 2026"},
   {slug:"chemical-export-service-china-supplier-price-document-guide",title:"Chemical Export Service China: How to Compare Suppliers, Prices and Export Documents",summary:"A practical guide for industrial buyers comparing Chinese chemical suppliers, current pricing, documents, packing and shipment terms before quotation.",tag:"Supplier Evaluation",cover:"/blog/chemical-export-service-china-guide-cover.png",date:"Oct 20, 2026",content:`When a buyer searches for a chemical export service in China, the first question is usually price. That is understandable, but price is only useful when every offer describes the same product, specification, packing and delivery responsibility.\n\n## Start with the product, not only the trade name\n\nSend the chemical name, CAS number, intended use and required grade. A trade name can cover several commercial grades, and a CAS number alone does not define purity, stabilizer, colour, water content or test method. These details affect which suppliers are suitable and whether the comparison is fair.\n\n## Compare supply options on the same basis\n\nBefore comparing offers, check who is producing the material, who will contract with the buyer, whether the requested quantity is available now and whether the lead time is realistic. Ask each supplier to confirm the grade, quantity, packing, current TDS, SDS, batch COA, MOQ, payment terms, Incoterm and named port. One offer may be for drums and another for IBCs; one may be FOB Qingdao while another includes freight. Put them into the same format before choosing the lower number.\n\n## Documents and packing\n\nThe TDS should describe the specification, the SDS should match the product and transport information, and the COA should relate to the batch being offered. For dangerous goods, also confirm the UN number, packing instruction, labels, declaration requirements and carrier acceptance. Packing affects container loading, pallet count, gross weight, labels and freight cost, so it should be agreed before a firm quotation.\n\n## What a useful quotation includes\n\nA clear quote states product identity, specification, quantity, packing, Incoterm, named port, validity, payment terms and document scope. It should also explain who handles export declaration, dangerous-goods paperwork, freight, insurance and destination clearance. An indicative price is not a shipment commitment: availability, documents, packing approval and carrier space still need to be rechecked.\n\n## What to send before requesting a quote\n\nInclude the product and CAS, target specification, quantity, packing preference, destination port, delivery window, Incoterm preference and required documents. If available, attach a TDS, SDS, previous COA or purchase specification. A short but complete inquiry usually produces a more comparable answer than a message containing only a product name.\n\n## How ChinaChemExport reviews the option\n\nWe compare suitable Chinese supply channels against the buyer’s specification, quantity, packing and destination. We review current pricing and commercial terms together with supplier identity, batch documents, export packing and shipment feasibility. The producer, contracting exporter, responsible operating parties and final shipment plan are confirmed for each transaction. See our [chemical sourcing support](/chemical-sourcing), [export support](/export-support) and [chemical products](/products).\n\n## Frequently asked questions\n\n### Can you always provide the lowest price?\n\nNo responsible exporter can promise the lowest price before the specification, packing, quantity and route are confirmed. The useful goal is a competitive and workable option with clear responsibilities.\n\n### Is a supplier website enough?\n\nNo. It can identify a possible supply channel, but current availability, specification, batch documents and the contracting party must be checked for the actual inquiry.\n\n### What is needed for a first quotation?\n\nSend the product name and CAS, required grade, quantity, packing, destination port, preferred Incoterm, timing and document requirements. This article is general sourcing guidance, not a product certificate, customs ruling or final freight quotation.`},

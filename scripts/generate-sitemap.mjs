@@ -11,7 +11,7 @@ const staticPages = [
   ["/export-support", "monthly", "0.9", "2026-12-11"],
   ["/ru/chemical-sourcing", "weekly", "0.9", "2026-12-11"],
   ["/ru/products/aniline", "weekly", "0.9", "2026-11-18"],
-  ["/insights", "weekly", "0.8", "2026-12-21"],
+  ["/insights", "weekly", "0.8", "2026-12-28"],
   ["/contact", "monthly", "0.9", "2026-12-11"],
   ["/dangerous-goods", "monthly", "0.7", "2026-10-24"],
 ];
