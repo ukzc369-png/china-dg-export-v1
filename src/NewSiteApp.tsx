@@ -7,6 +7,7 @@ import dmcQuoteGuide from "./dmc-quote-guide.json";
 import { getRussianAnilineArticle, russianAnilineArticles } from "./russianAnilineCluster";
 import { chemicalSampleGuide } from "./chemicalSampleArticle";
 import { batchCoaGuide } from "./batchCoaArticle";
+import { chemicalTrialOrderGuide } from "./chemicalTrialOrderArticle";
 import {
   trackInquiryFailure,
   trackInquiryStart,
@@ -70,7 +71,7 @@ const products: Product[] = [
   } as Record<string,string>)[slug] || `/product-images/${slug}-${cas}.webp`,
 }));
 
-const localArticleCards: Article[] = [batchCoaGuide, chemicalSampleGuide].map(guide => ({
+const localArticleCards: Article[] = [chemicalTrialOrderGuide, batchCoaGuide, chemicalSampleGuide].map(guide => ({
   slug: guide.slug,
   title: guide.title.en,
   summary: guide.seoDescription.en,

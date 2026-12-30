@@ -3,6 +3,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { chemicalSampleGuide } from "../src/chemicalSampleArticle.ts";
 import { batchCoaGuide } from "../src/batchCoaArticle.ts";
+import { chemicalTrialOrderGuide } from "../src/chemicalTrialOrderArticle.ts";
 
 // Render the same components that are used by visitors, with no CMS or
 // browser requests. The browser replaces the static markup on startup.
@@ -28,7 +29,7 @@ export async function renderPublicRoutes(routes) {
       const Component = components[route.path];
       if (Component) rendered.set(route.path, renderToStaticMarkup(createElement(Component, { lang: "en" })));
     }
-    for (const slug of ["dimethyl-carbonate-supplier-china-export-guide", chemicalSampleGuide.slug, batchCoaGuide.slug]) {
+    for (const slug of ["dimethyl-carbonate-supplier-china-export-guide", chemicalSampleGuide.slug, batchCoaGuide.slug, chemicalTrialOrderGuide.slug]) {
       rendered.set(`/insights/${slug}`, renderToStaticMarkup(createElement(pages.InsightArticle, { slug, lang: "en" })));
     }
   } finally {

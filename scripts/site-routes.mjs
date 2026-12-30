@@ -1,6 +1,7 @@
 import dmcQuoteGuide from "../src/dmc-quote-guide.json" with { type: "json" };
 import { chemicalSampleGuide } from "../src/chemicalSampleArticle.ts";
 import { batchCoaGuide } from "../src/batchCoaArticle.ts";
+import { chemicalTrialOrderGuide } from "../src/chemicalTrialOrderArticle.ts";
 
 export const productRoutes = [
   ["aniline", "Aniline", "62-53-3", "Amines"],
@@ -82,6 +83,7 @@ export const coreRoutes = [
 } : route);
 
 export const insightRouteDetails = [
+  [chemicalTrialOrderGuide.slug, chemicalTrialOrderGuide.title.en, chemicalTrialOrderGuide.seoDescription.en],
   [batchCoaGuide.slug, batchCoaGuide.title.en, batchCoaGuide.seoDescription.en],
   [chemicalSampleGuide.slug, chemicalSampleGuide.title.en, chemicalSampleGuide.seoDescription.en],
   ["wholesale-chemical-supplier-documents-checklist", "Wholesale Chemical Supplier Documents | Buyer Checklist", "Review the SDS, TDS, batch COA, supplier identity, packing documents, labels and shipment information a wholesale chemical supplier should provide before purchase."],
@@ -180,6 +182,10 @@ for (const route of insightRouteDetails) {
   if (route.slug === "dimethyl-carbonate-supplier-china-export-guide") {
     route.dateModified = "2026-12-01";
     route.prerenderSections = dmcQuoteGuide.en.map(([heading, paragraph]) => ({ heading, paragraphs: [paragraph] }));
+  }
+  if (route.slug === chemicalTrialOrderGuide.slug) {
+    route.datePublished = chemicalTrialOrderGuide.datePublished;
+    route.image = chemicalTrialOrderGuide.coverImage;
   }
   if (route.slug === batchCoaGuide.slug) {
     route.datePublished = batchCoaGuide.datePublished;
